@@ -9,6 +9,9 @@ const server = Bun.serve({
   port: Number(process.env.PORT) || 3333,
   idleTimeout: 30,
   routes: {
+    // For kamal-proxy and the uptime monitor.
+    "/health": () =>
+      new Response("OK", { headers: { "Content-Type": "text/plain" } }),
     ...appRoutes,
     ...apiRoutes,
   },
